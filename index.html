@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pansion Dovodja · Vodice — Obiteljski smještaj uz more i domaću konobu</title>
+<meta name="description" content="Pansion Dovodja, Vodice — svijetli obiteljski smještaj uz Jadran, domaća konoba s roštiljem i ribom, terase pod palmama. Dobrodošli u obitelj Dovodja." />
+<meta property="og:title" content="Pansion Dovodja · Vodice" />
+<meta property="og:description" content="Obiteljski smještaj i domaća konoba uz more u Vodicama." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+:root{
+  --bg:#FCFBF7;
+  --bg-2:#F3F1EA;
+  --ink:#152A2E;
+  --ink-soft:#46595C;
+  --teal:#1E6E72;
+  --teal-dk:#15565A;
+  --amber:#E6A23C;
+  --amber-dk:#C9842A;
+  --line:#E2DFD6;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.015em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 30px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.btn{display:inline-block;font-size:13.5px;font-weight:500;letter-spacing:.02em;padding:13px 26px;border-radius:40px;cursor:pointer;transition:.3s;border:1.5px solid transparent}
+.btn-solid{background:var(--teal);color:#fff}
+.btn-solid:hover{background:var(--teal-dk)}
+.btn-amber{background:var(--amber);color:#3a2a06}
+.btn-amber:hover{background:var(--amber-dk)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:20px 0;transition:.4s}
+header.scrolled{background:rgba(252,251,247,.92);backdrop-filter:blur(12px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;transition:color .4s}
+header.scrolled .brand{color:var(--ink)}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;color:#3a2a06;font-size:18px}
+.brand .nm{font-family:var(--serif);font-size:21px;font-weight:600}
+.navlinks{display:flex;gap:32px}
+.navlinks a{font-size:13.5px;color:rgba(255,255,255,.92);transition:.3s}
+header.scrolled .navlinks a{color:var(--ink-soft)}
+.navlinks a:hover{color:var(--amber)}
+header.scrolled .navlinks a:hover{color:var(--teal)}
+.hcta{display:flex;gap:10px;align-items:center}
+.hcta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+header.scrolled .hcta .btn-ghost{color:var(--ink);border-color:var(--line)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:#fff;transition:.3s}
+header.scrolled .burger span{background:var(--ink)}
+
+/* hero fade slider */
+.hero{position:relative;height:100vh;min-height:640px}
+.hero .swiper,.hero .swiper-wrapper,.hero .swiper-slide{height:100%}
+.hero .slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+.swiper-slide-active .slide-bg{animation:ken 7s ease-out forwards}
+@keyframes ken{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,33,.46),rgba(10,30,33,.2) 40%,rgba(10,30,33,.6));z-index:2}
+.hero-content{position:absolute;inset:0;z-index:3;display:flex;align-items:center}
+.hero-content .wrap{width:100%}
+.hero .eyebrow{color:#FBDDA6}
+.hero h1{font-size:clamp(44px,8vw,108px);color:#fff;font-weight:500;max-width:15ch;margin:18px 0 22px}
+.hero p{font-size:clamp(16px,1.7vw,20px);color:rgba(255,255,255,.92);max-width:48ch;font-weight:300}
+.hero .acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-pag{position:absolute;bottom:34px;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:10px}
+.hero-pag .dot{width:34px;height:3px;background:rgba(255,255,255,.4);border-radius:2px;cursor:pointer;transition:.3s}
+.hero-pag .dot.on{background:var(--amber)}
+
+/* sections */
+.pad{padding:120px 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* intro band */
+.intro{text-align:center;max-width:920px;margin:0 auto}
+.intro h2{font-size:clamp(30px,4.6vw,56px);font-weight:500;line-height:1.14}
+.intro h2 .am{color:var(--amber-dk)}
+.intro p{color:var(--ink-soft);font-size:17.5px;margin-top:26px;max-width:62ch;margin-inline:auto}
+.stats{display:flex;justify-content:center;gap:60px;margin-top:54px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .n{font-family:var(--serif);font-size:46px;color:var(--teal);font-weight:600;line-height:1}
+.stat .l{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+
+/* alternating rows */
+.rowx{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(21,42,46,.4)}
+.rowx + .rowx{margin-top:36px}
+.rowx .media{position:relative;min-height:460px;overflow:hidden}
+.rowx .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rowx .txt{background:var(--bg-2);padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.rowx.flip .media{order:2}
+.rowx .txt h3{font-size:clamp(26px,3.2vw,40px);font-weight:500;margin:14px 0 16px}
+.rowx .txt p{color:var(--ink-soft)}
+.rowx .cap-line{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-dk);margin-top:18px}
+.rowx .txt .btn{margin-top:28px;align-self:flex-start}
+
+/* rooms grid */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(30px,4.4vw,52px);font-weight:500;margin-top:14px}
+.sec-head p{color:var(--ink-soft);margin-top:16px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.room{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.room:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(21,42,46,.45)}
+.room .ph{height:240px;overflow:hidden;position:relative}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.room:hover .ph img{transform:scale(1.07)}
+.room .tag{position:absolute;top:14px;left:14px;background:var(--amber);color:#3a2a06;font-size:11.5px;font-weight:600;letter-spacing:.05em;padding:5px 12px;border-radius:30px}
+.room .b{padding:24px 24px 28px}
+.room h3{font-size:25px;font-weight:600}
+.room .meta{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:8px 0 12px}
+.room p{font-size:14px;color:var(--ink-soft)}
+.room .am{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.room .am span{font-size:11.5px;color:var(--ink-soft);background:var(--bg-2);padding:5px 11px;border-radius:30px}
+
+/* konoba feature */
+.konoba{background:var(--ink);color:#EAF1F0}
+.konoba .sec-head h2{color:#fff}
+.konoba .eyebrow{color:#FBDDA6}
+.konoba .sec-head p{color:rgba(234,241,240,.7)}
+.menu3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:14px}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+.mcard .ph{height:200px;overflow:hidden}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.mcard:hover .ph img{transform:scale(1.06)}
+.mcard .b{padding:24px}
+.mcard h4{font-size:23px;color:#fff;font-weight:500}
+.mcard p{font-size:14px;color:rgba(234,241,240,.66);margin-top:8px}
+
+/* horizontal gallery */
+.galsec{padding:120px 0 120px}
+.galsec .wrap.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:40px}
+.galsec h2{font-size:clamp(30px,4.4vw,52px);font-weight:500;margin-top:12px}
+.galsec .hint{font-size:13px;color:var(--ink-soft);letter-spacing:.06em}
+.hscroll{display:flex;gap:20px;overflow-x:auto;padding:0 30px 18px;cursor:grab;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hscroll::-webkit-scrollbar{height:6px}
+.hscroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+.hscroll.drag{cursor:grabbing}
+.gitem{flex:0 0 auto;width:380px;height:480px;border-radius:14px;overflow:hidden;scroll-snap-align:center}
+.gitem img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gitem.sm{height:380px;align-self:center}
+
+/* todo strip */
+.dostrip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
+.docard{position:relative;height:300px;border-radius:14px;overflow:hidden}
+.docard img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.docard:hover img{transform:scale(1.06)}
+.docard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,24,26,.78))}
+.docard .c{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff}
+.docard .c h4{font-size:22px;color:#fff;font-weight:500}
+.docard .c p{font-size:12.5px;color:rgba(255,255,255,.84);margin-top:4px}
+
+/* contact / map */
+.contact{background:var(--bg-2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cgrid h2{font-size:clamp(28px,3.8vw,46px);font-weight:500}
+.cgrid .info{margin-top:26px;display:grid;gap:16px}
+.cgrid .r{display:flex;gap:16px}
+.cgrid .r .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);min-width:96px;padding-top:4px}
+.cgrid .r .v{color:var(--ink-soft)}
+.mapbox{border-radius:14px;overflow:hidden;height:440px;border:1px solid var(--line)}
+.mapbox iframe{width:100%;height:100%;border:0}
+
+/* footer */
+footer{background:var(--ink);color:#CBD8D7;padding:72px 0 36px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.fbrand .nm{font-family:var(--serif);font-size:30px;color:#fff;font-weight:600}
+.fbrand p{font-size:14px;color:rgba(203,216,215,.72);margin-top:14px;max-width:34ch}
+footer h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+footer a{display:block;font-size:14px;color:rgba(203,216,215,.8);margin-bottom:10px;transition:.3s}
+footer a:hover{color:var(--amber)}
+.fbar{margin-top:52px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(203,216,215,.6)}
+
+/* mobile booking bar */
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:850;background:#fff;border-top:1px solid var(--line);display:none;padding:10px 14px;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,.07)}
+.mbar .btn{flex:1;text-align:center}
+
+@media(max-width:1000px){
+  .rowx,.cgrid{grid-template-columns:1fr}
+  .rowx.flip .media{order:0}
+  .rooms,.menu3{grid-template-columns:1fr 1fr}
+  .dostrip{grid-template-columns:1fr 1fr}
+  .rowx .txt{padding:44px 36px}
+}
+@media(max-width:720px){
+  .navlinks{display:none}
+  .hcta .btn-ghost{display:none}
+  .burger{display:flex}
+  .mbar{display:flex}
+  body{padding-bottom:64px}
+  .pad,.galsec{padding:74px 0}
+  .rooms,.menu3,.dostrip{grid-template-columns:1fr}
+  .stats{gap:36px}
+  .gitem{width:300px;height:400px}
+  .fgrid{grid-template-columns:1fr}
+  .navlinks.mob{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);padding:20px 30px;gap:18px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .navlinks.mob a{color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .swiper-slide-active .slide-bg{animation:none!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mark">D</span><span class="nm">Dovodja</span></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#smjestaj">Smještaj</a>
+      <a href="#obitelj">Obitelj</a>
+      <a href="#konoba">Konoba</a>
+      <a href="#vodice">Vodice</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="hcta">
+      <a class="btn btn-ghost" href="#" onclick="openP(event)">Upit</a>
+      <a class="btn btn-amber" href="#smjestaj">Rezerviraj</a>
+      <div class="burger" onclick="document.getElementById('navlinks').classList.toggle('mob')"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO FADE SLIDER -->
+<section class="hero">
+  <div class="swiper" id="heroSwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80')"></div></div>
+      <div class="swiper-slide"><div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80')"></div></div>
+      <div class="swiper-slide"><div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=2000&q=80')"></div></div>
+    </div>
+  </div>
+  <div class="ov"></div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="eyebrow">Vodice · Jadran · obiteljski pansion</div>
+      <h1>Sunce, more i obitelj koja vas čeka.</h1>
+      <p>Svijetli smještaj uz vodičku rivu i domaća konoba u kojoj se okuplja cijela obitelj. Dovodja — vaš dom na Jadranu.</p>
+      <div class="acts">
+        <a class="btn btn-amber" href="#smjestaj">Rezerviraj boravak</a>
+        <a class="btn btn-ghost" href="#" onclick="openP(event)">Pošalji upit</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-pag" id="heroPag">
+    <span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="pad">
+  <div class="wrap intro">
+    <div class="eyebrow reveal">Dobrodošli u obitelj Dovodja</div>
+    <h2 class="reveal">Pansion s prezimenom <span class="am">znači</span> pansion sa srcem.</h2>
+    <p class="reveal">Već generacijama obitelj Dovodja dočekuje goste u Vodicama onako kako se dočekuje rodbina — toplo, iskreno i s punim stolom. Mali smo i osobni: svjetle sobe, sjenovite terase pod palmama i domaća konoba u kojoj miriše riba s gradela. Kod nas se ne odsjeda, kod nas se vraća.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="n">3 min</div><div class="l">do mora i rive</div></div>
+      <div class="stat reveal"><div class="n">5</div><div class="l">soba i apartmana</div></div>
+      <div class="stat reveal"><div class="n">Apr–Lis</div><div class="l">sezona otvorena</div></div>
+      <div class="stat reveal"><div class="n">100%</div><div class="l">obiteljski vođeno</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALTERNATING ROWS -->
+<section class="wrap" id="obitelj" style="padding-bottom:30px">
+  <div class="rowx reveal">
+    <div class="media"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=80" alt="Svijetla soba"/></div>
+    <div class="txt">
+      <div class="eyebrow">Smještaj</div>
+      <h3>Sobe pune svjetla,<br/>terase pune mora.</h3>
+      <p>Naše sobe i apartmani uređeni su svijetlo i toplo — prirodni tonovi, klima, brzi Wi-Fi i terasa za jutarnju kavu. Birajte noćenje s doručkom ili polupansion s večerom u našoj konobi.</p>
+      <div class="cap-line">Klima · Wi-Fi · Doručak · Parking</div>
+      <a class="btn btn-solid" href="#smjestaj">Pogledaj sobe</a>
+    </div>
+  </div>
+  <div class="rowx flip reveal">
+    <div class="media"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=80" alt="Obitelj domaćini"/></div>
+    <div class="txt">
+      <div class="eyebrow">Domaćini</div>
+      <h3>Obitelj Dovodja,<br/>vama na usluzi.</h3>
+      <p>Prava dalmatinska obitelj koja je odrasla uz more. Posavjetovat ćemo vas oko plaža i izleta, ponuditi čašu domaćeg vina i pobrinuti se da se osjećate kao kod kuće — od dolaska do oproštaja.</p>
+      <div class="cap-line">Njemački · Engleski · Hrvatski · ponešto češki</div>
+      <a class="btn btn-solid" href="#kontakt">Upoznaj nas</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="pad" id="smjestaj">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal">Sobe i apartmani</div>
+      <h2 class="reveal">Odaberite svoj kutak ljeta</h2>
+      <p class="reveal">Svaka jedinica nosi svoje ime i svoj karakter. Dostupnost i cijene potvrđujemo osobno, brzim odgovorom.</p>
+    </div>
+    <div class="rooms">
+      <div class="room reveal">
+        <div class="ph"><span class="tag">2 osobe</span><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80" alt="Soba Maslina"/></div>
+        <div class="b"><h3>Soba Maslina</h3><div class="meta">18 m² · 1. kat · pogled na vrt</div>
+          <p>Mirna dvokrevetna soba u tonovima masline, s francuskim ležajem. Idealna za par.</p>
+          <div class="am"><span>Klima</span><span>Wi-Fi</span><span>TV</span><span>Kupaonica</span></div></div>
+      </div>
+      <div class="room reveal">
+        <div class="ph"><span class="tag">2–3 osobe</span><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Soba Lavanda"/></div>
+        <div class="b"><h3>Soba Lavanda</h3><div class="meta">22 m² · balkon · sunčana</div>
+          <p>Svijetla soba s dodatnim ležajem i balkonom za jutarnju kavu na suncu.</p>
+          <div class="am"><span>Balkon</span><span>Klima</span><span>Wi-Fi</span><span>Mini-bar</span></div></div>
+      </div>
+      <div class="room reveal">
+        <div class="ph"><span class="tag">4 osobe</span><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Apartman Marina"/></div>
+        <div class="b"><h3>Apartman Marina</h3><div class="meta">42 m² · 2 sobe · kuhinja</div>
+          <p>Prostrani obiteljski apartman s odvojenom spavaćom sobom i opremljenom kuhinjom.</p>
+          <div class="am"><span>Kuhinja</span><span>Terasa</span><span>Klima</span><span>Perilica</span></div></div>
+      </div>
+      <div class="room reveal">
+        <div class="ph"><span class="tag">2–4 osobe</span><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80" alt="Apartman Palma"/></div>
+        <div class="b"><h3>Apartman Palma</h3><div class="meta">36 m² · prizemlje · velika terasa</div>
+          <p>Apartman s prostranom natkrivenom terasom među palmama — za duže obiteljske odmore.</p>
+          <div class="am"><span>Terasa</span><span>Kuhinja</span><span>Klima</span><span>Parking</span></div></div>
+      </div>
+      <div class="room reveal">
+        <div class="ph"><span class="tag">2 osobe</span><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Soba Mandula"/></div>
+        <div class="b"><h3>Soba Mandula</h3><div class="meta">20 m² · prizemlje · uz vrt</div>
+          <p>Komforna soba s lakim pristupom bez stepenica, u hladu bademovog stabla.</p>
+          <div class="am"><span>Prizemlje</span><span>Klima</span><span>Wi-Fi</span><span>Vrt</span></div></div>
+      </div>
+      <div class="room reveal" style="display:flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;border:none;text-align:center;padding:40px">
+        <div>
+          <h3 style="color:#fff;font-size:30px">Niste sigurni?</h3>
+          <p style="color:rgba(255,255,255,.85);margin:14px 0 22px">Recite nam termin i broj gostiju — predložit ćemo najbolju jedinicu za vas.</p>
+          <a class="btn btn-amber" href="#" onclick="openP(event)">Pošalji upit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONOBA -->
+<section class="pad konoba" id="konoba">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal">Domaća konoba Dovodja</div>
+      <h2 class="reveal">Okusi mora, sa žara i od srca</h2>
+      <p class="reveal">U našoj obiteljskoj konobi kuhamo kao doma — svježa riba, meso s roštilja i jela po starim receptima, uz maslinovo ulje i vodičko vino.</p>
+    </div>
+    <div class="menu3">
+      <div class="mcard reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Riba s gradela"/></div>
+        <div class="b"><h4>Riba s gradela</h4><p>Svježi ulov dana — orada, brancin, škarpina — pečeni na žaru uz blitvu i maslinovo ulje.</p></div>
+      </div>
+      <div class="mcard reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Meso s roštilja"/></div>
+        <div class="b"><h4>Meso s roštilja</h4><p>Domaći ćevapi, janjetina i biftek sa žara, uz domaći kruh i pečeni krumpir.</p></div>
+      </div>
+      <div class="mcard reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=900&q=80" alt="Domaća jela"/></div>
+        <div class="b"><h4>Domaće marende</h4><p>Pašticada, crni rižot i sezonske delicije po receptima obitelji Dovodja.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORIZONTAL GALLERY -->
+<section class="galsec">
+  <div class="wrap head">
+    <div><div class="eyebrow reveal">Galerija</div><h2 class="reveal">Ljeto kod Dovodja</h2></div>
+    <div class="hint reveal">← povucite za više →</div>
+  </div>
+  <div class="hscroll" id="hscroll">
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Terasa"/></div>
+    <div class="gitem sm"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" alt="Soba detalj"/></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=900&q=80" alt="Riva Vodice"/></div>
+    <div class="gitem sm"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80" alt="Apartman"/></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80" alt="Kornati"/></div>
+    <div class="gitem sm"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Konoba"/></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="More"/></div>
+  </div>
+</section>
+
+<!-- VODICE TODO -->
+<section class="pad" id="vodice" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal">Vodice i okolica</div>
+      <h2 class="reveal">Dalmatinsko ljeto na dohvat ruke</h2>
+      <p class="reveal">Od jutarnjeg kupanja do izleta brodom — sve najljepše počinje pred vratima pansiona.</p>
+    </div>
+    <div class="dostrip">
+      <div class="docard reveal"><img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=900&q=80" alt="Plaže"/><div class="c"><h4>Plaže</h4><p>Kristalno more na par minuta hoda.</p></div></div>
+      <div class="docard reveal"><img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=900&q=80" alt="Riva i marina"/><div class="c"><h4>Riva i marina</h4><p>Šetnja uz palme i jedrilice.</p></div></div>
+      <div class="docard reveal"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80" alt="Kornati"/><div class="c"><h4>Kornati</h4><p>Izlet brodom kroz nacionalni park.</p></div></div>
+      <div class="docard reveal"><img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=900&q=80" alt="Šibenik"/><div class="c"><h4>Šibenik</h4><p>UNESCO katedrala i kameni grad.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / MAP -->
+<section class="pad contact" id="kontakt">
+  <div class="wrap cgrid">
+    <div>
+      <div class="eyebrow reveal">Lokacija i kontakt</div>
+      <h2 class="reveal">Vidimo se u Vodicama</h2>
+      <div class="info">
+        <div class="r reveal"><div class="k">Adresa</div><div class="v">Pansion Dovodja, Vodice, Šibensko-kninska županija, Hrvatska</div></div>
+        <div class="r reveal"><div class="k">E-mail</div><div class="v">info@pansiondovodja.com</div></div>
+        <div class="r reveal"><div class="k">Web</div><div class="v">pansiondovodja.com</div></div>
+        <div class="r reveal"><div class="k">Sezona</div><div class="v">Travanj – listopad · doručak i polupansion</div></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap">
+        <a class="btn btn-solid reveal" href="#smjestaj">Rezerviraj</a>
+        <a class="btn btn-ghost reveal" href="#" onclick="openP(event)">Pošalji upit</a>
+      </div>
+    </div>
+    <div class="mapbox reveal">
+      <iframe src="https://maps.google.com/maps?q=Pansion+Dovodja+Vodice&output=embed" loading="lazy" title="Karta — Pansion Dovodja Vodice"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="nm">Dovodja</div>
+        <p>Obiteljski pansion i domaća konoba u Vodicama. Topli dom uz Jadran — dobrodošli u obitelj.</p>
+      </div>
+      <div>
+        <h5>Pansion</h5>
+        <a href="#smjestaj">Sobe i apartmani</a>
+        <a href="#obitelj">Obitelj Dovodja</a>
+        <a href="#konoba">Konoba</a>
+        <a href="#vodice">Vodice</a>
+      </div>
+      <div>
+        <h5>Kontakt</h5>
+        <a href="mailto:info@pansiondovodja.com">info@pansiondovodja.com</a>
+        <a href="#" onclick="openP(event)">Pošalji upit</a>
+        <a href="#smjestaj">Rezerviraj</a>
+      </div>
+    </div>
+    <div class="fbar">
+      <span>© 2026 Pansion Dovodja · Vodice, Hrvatska</span>
+      <span>Obiteljski vođeno · s ljubavlju prema Jadranu</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ghost" href="#" onclick="openP(event)">Upit</a>
+  <a class="btn btn-amber" href="#smjestaj">Rezerviraj</a>
+</div>
+
+<!-- ENQUIRY PANEL -->
+<div id="pbg" onclick="closeP()" style="position:fixed;inset:0;background:rgba(10,30,33,.5);z-index:1000;opacity:0;pointer-events:none;transition:opacity .4s"></div>
+<aside id="panel" aria-hidden="true" style="position:fixed;top:0;right:0;height:100%;width:min(460px,92vw);background:var(--bg);z-index:1001;transform:translateX(100%);transition:transform .5s cubic-bezier(.6,.05,.05,1);padding:48px 40px;overflow-y:auto">
+  <button onclick="closeP()" aria-label="Zatvori" style="position:absolute;top:24px;right:28px;font-size:26px;background:none;border:none;cursor:pointer;color:var(--ink-soft)">&times;</button>
+  <h2 style="font-size:32px">Upit za boravak</h2>
+  <p style="color:var(--ink-soft);margin-top:10px;font-size:14.5px">Javite nam termin i broj gostiju — odgovaramo osobno i brzo.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('button[type=submit]').textContent='Hvala! Javljamo se uskoro.'" style="margin-top:8px">
+    <div style="margin-top:20px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px">Ime i prezime</label><input required placeholder="Vaše ime" style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans);font-size:14px;background:#fff"/></div>
+    <div style="margin-top:18px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px">E-mail</label><input type="email" required placeholder="vas@email.com" style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans);font-size:14px;background:#fff"/></div>
+    <div style="margin-top:18px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px">Dolazak – odlazak</label><input placeholder="npr. 12.07. – 19.07." style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans);font-size:14px;background:#fff"/></div>
+    <div style="margin-top:18px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px">Smještaj</label><select style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans);font-size:14px;background:#fff"><option>Soba Maslina</option><option>Soba Lavanda</option><option>Apartman Marina</option><option>Apartman Palma</option><option>Soba Mandula</option><option>Nisam siguran/na</option></select></div>
+    <div style="margin-top:18px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:8px">Poruka</label><textarea rows="3" placeholder="Broj gostiju, polupansion, posebne želje…" style="width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans);font-size:14px;background:#fff"></textarea></div>
+    <button type="submit" class="btn btn-solid" style="width:100%;margin-top:26px;border:none;padding:15px">Pošalji upit</button>
+  </form>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Lenis */
+let lenis;
+if(!reduced){
+  lenis = new Lenis({lerp:0.2, wheelMultiplier:1, smoothWheel:true, syncTouch:false});
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+}
+
+/* header scroll */
+const header=document.getElementById('header');
+const onScroll=y=>header.classList.toggle('scrolled',(y||window.scrollY)>60);
+if(lenis){lenis.on('scroll',e=>onScroll(e.scroll));}else{window.addEventListener('scroll',()=>onScroll());}
+onScroll(0);
+
+/* anchors */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id.length>1){const el=document.querySelector(id);if(el){e.preventDefault();
+      if(lenis)lenis.scrollTo(el,{offset:-68});else el.scrollIntoView({behavior:'smooth'});
+      document.getElementById('navlinks').classList.remove('mob');
+    }}
+  });
+});
+
+/* hero swiper fade */
+const heroSw = new Swiper('#heroSwiper',{
+  effect:'fade',fadeEffect:{crossFade:true},loop:true,speed:1400,
+  allowTouchMove:false,
+  autoplay:reduced?false:{delay:4200,disableOnInteraction:false}
+});
+const dots=[...document.querySelectorAll('#heroPag .dot')];
+heroSw.on('slideChange',()=>{dots.forEach((d,i)=>d.classList.toggle('on',i===heroSw.realIndex));});
+dots.forEach((d,i)=>d.addEventListener('click',()=>heroSw.slideToLoop(i)));
+
+/* reveals */
+if(!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  if(lenis){lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+  const io=new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  /* parallax media in rows */
+  gsap.utils.toArray('.rowx .media img').forEach(img=>{
+    gsap.fromTo(img,{yPercent:-8},{yPercent:8,ease:'none',
+      scrollTrigger:{trigger:img,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+}else{
+  document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
+}
+
+/* horizontal drag gallery */
+const hs=document.getElementById('hscroll');
+let down=false,sx,sl;
+hs.addEventListener('mousedown',e=>{down=true;hs.classList.add('drag');sx=e.pageX;sl=hs.scrollLeft;});
+window.addEventListener('mouseup',()=>{down=false;hs.classList.remove('drag');});
+hs.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();hs.scrollLeft=sl-(e.pageX-sx)*1.4;});
+hs.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){hs.scrollLeft+=e.deltaY;}},{passive:true});
+
+/* panel */
+function openP(e){if(e)e.preventDefault();document.getElementById('panel').style.transform='translateX(0)';const b=document.getElementById('pbg');b.style.opacity='1';b.style.pointerEvents='auto';document.getElementById('panel').setAttribute('aria-hidden','false');}
+function closeP(){document.getElementById('panel').style.transform='translateX(100%)';const b=document.getElementById('pbg');b.style.opacity='0';b.style.pointerEvents='none';document.getElementById('panel').setAttribute('aria-hidden','true');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP();});
+</script>
+</body>
+</html>
